@@ -1,0 +1,102 @@
+options{
+    STATIC = false;
+}
+
+PARSER_BEGIN(Analizador)
+public class Analizador{
+    public static void main (String[] args) throws Exception{
+        System.out.println("Escribe una suma (ejemplo: 1+1)");
+        Analizador parser = new Analizador(System.in);
+        parser.Suma();
+        System.out.println("La operacion es correcta");
+
+        System.out.println("Escribe una resta (ejemplo: 1-1)");
+        parser.Resta();
+        System.out.println("La operacion es correcta");
+    }
+}
+PARSER_END(Analizador)
+
+SKIP : {
+  " " 
+| "\t" 
+| "\n" 
+| "\r"
+}
+
+TOKEN : {
+    < NUMERO : (["0"-"9"])+ >
+|   < LETRAS : (["a"-"z"]) >
+
+/* Palabras Reservadas */
+|   < INT : "Int" >
+|   < STRING : "String" >
+|   < DOUBLE : "Double" >
+|   < FLOAT : "Float" >
+|   < BOOLEAN : "Boolean" >
+|   < CASE : "Case" >
+|   < DO : "Do" >
+|   < WHILE : "While" >
+|   < BREAK : "Break" >
+|   < FOR : "For" >
+|   < LEER : "Leer" >
+|   < ESCRIBIR : "Escribir" >
+|   < MOSTRAR : "Mostrar" >
+|   < VECTOR : "Vector" >
+|   < MATRIZ : "Matriz" >
+
+/* Operadores Aritméticos */
+|   < SUMA : "+" >
+|   < RESTA : "-" >
+|   < MULTIPLICACION : "*" >
+|   < DIVISION : "/">
+
+/* Operadores Lógicos */
+|   < LOGICO_AND : "AND" >
+|   < LOGICO_OR : "OR" >
+
+/* Operadores Comparadores */
+|   < MAYOR : ">" >
+|   < MENOR : "<" >
+|   < MAYOR_IGUAL : ">=" >
+|   < MENOR_IGUAL : "<=" >
+|   < DIFERENTE : "=/" >
+|   < IGUAL_QUE : "==" >
+
+/* Operador de Asignación */
+|   < ASIGNAR : "=" >
+
+/* Delimitadores */
+|   < INICIO_BLOQUE : "{" >
+|   < FIN_BLOQUE : "}" >
+|   < ABRE_PARENTESIS : "(" >
+|   < CIERRA_PARENTESIS : ")" >
+|   < FIN_LINEA : ";" >
+|   < SEPARADOR : "," >
+|   < PUNTO : "." >
+
+/* Comentarios */
+|   <INICIO_COMENTARIO : "/*" >
+|   <FIN_COMENTARIO : "*/" >
+
+}
+
+void Suma(): {}
+{
+    <NUMERO><SUMA><NUMERO><FIN_LINEA>    
+}
+
+void Resta(): {}
+{
+    <NUMERO><RESTA><NUMERO><FIN_LINEA>
+}
+
+void Multiplicacion(): {}
+{
+    <NUMERO><MULTIPLICACION><NUMERO><FIN_LINEA>
+}
+
+void Division(): {}
+{
+    <NUMERO><DIVISION><NUMERO><FIN_LINEA>
+}
