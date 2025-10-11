@@ -5,31 +5,70 @@ options{
 PARSER_BEGIN(Analizador)
 public class Analizador{
     public static void main (String[] args) throws Exception{
-        System.out.println("Escribe una suma (ejemplo: 1+1)");
+
         Analizador parser = new Analizador(System.in);
+
+        System.out.println("Escribe una suma (ejemplo: 1+1;)");
         parser.Suma();
         System.out.println("La operacion es correcta");
 
-        System.out.println("Escribe una resta (ejemplo: 1-1)");
+        System.out.println("Escribe una resta (ejemplo: 1-1;)");
         parser.Resta();
         System.out.println("La operacion es correcta");
+
+        System.out.println("Escribe una multiplicación (ejemplo: 2*3;)");
+        parser.Multiplicacion();
+        System.out.println("La operación es correcta");
+
+        System.out.println("Escribe una división (ejemplo: 5/8;)");
+        parser.Division();
+        System.out.println("La operación es correcta");
+
+        System.out.println("Escribe una operación de mayor que (ejemplo: 2>4;)");
+        parser.ComparacionMayor();
+        System.out.println("La comparación es correcta");
+
+        System.out.println("Escribe una operación de menor que (ejemplo: 2<4;)");
+        parser.ComparacionMenor();
+        System.out.println("La comparación es correcta");
+
+        System.out.println("Escribe una operación de mayor o igual que (ejemplo: 2>=4;)");
+        parser.MayorIgual();
+        System.out.println("La comparación es correcta");
+
+        System.out.println("Escribe una operación de menor o igual que (ejemplo: 2<=4;)");
+        parser.MenorIgual();
+        System.out.println("La comparación es correcta");
+
+        System.out.println("Escribe una operación de igual que (ejemplo: 2=:4;)");
+        parser.IgualQue();
+        System.out.println("La comparación es correcta");
+
+        System.out.println("Escribe una oración (ejemplo: \"Hola\";)");
+        parser.Escribir();
+        System.out.println("La oración es correcta");
+
+        System.out.println("Escribe una instrucción Leer (ejemplo: Leer (a);)");
+        parser.Leer();
+        System.out.println("La instrucción es correcta");
+
+        System.out.println("Escribe una instrucción Mostrar (ejemplo: Mostrar (a);)");
+        parser.Imprimir();
+        System.out.println("La instrucción es correcta");
     }
 }
 PARSER_END(Analizador)
 
 SKIP : {
-  " " 
-| "\t" 
+ "\t" 
 | "\n" 
 | "\r"
 }
 
 TOKEN : {
-    < NUMERO : (["0"-"9"])+ >
-|   < LETRAS : (["a"-"z"]) >
 
 /* Palabras Reservadas */
-|   < INT : "Int" >
+    < INT : "Int" >
 |   < STRING : "String" >
 |   < DOUBLE : "Double" >
 |   < FLOAT : "Float" >
@@ -45,15 +84,19 @@ TOKEN : {
 |   < VECTOR : "Vector" >
 |   < MATRIZ : "Matriz" >
 
+/* Operadores Lógicos */
+|   < AND : "AND" >
+|   < OR : "OR" >
+
 /* Operadores Aritméticos */
 |   < SUMA : "+" >
 |   < RESTA : "-" >
 |   < MULTIPLICACION : "*" >
 |   < DIVISION : "/">
 
-/* Operadores Lógicos */
-|   < LOGICO_AND : "AND" >
-|   < LOGICO_OR : "OR" >
+|   < NUMERO : (["0"-"9"])+ >
+|   < LETRAS : (["a"-"z", "A"-"Z"])+ >
+|   < SPACE : " " >
 
 /* Operadores Comparadores */
 |   < MAYOR : ">" >
@@ -61,7 +104,7 @@ TOKEN : {
 |   < MAYOR_IGUAL : ">=" >
 |   < MENOR_IGUAL : "<=" >
 |   < DIFERENTE : "=/" >
-|   < IGUAL_QUE : "==" >
+|   < IGUAL_QUE : "=:" >
 
 /* Operador de Asignación */
 |   < ASIGNAR : "=" >
@@ -71,9 +114,12 @@ TOKEN : {
 |   < FIN_BLOQUE : "}" >
 |   < ABRE_PARENTESIS : "(" >
 |   < CIERRA_PARENTESIS : ")" >
+|   < ABRE_CORCHETE : "[" >
+|   < CIERRA_CORCHETE : "]" >
 |   < FIN_LINEA : ";" >
 |   < SEPARADOR : "," >
 |   < PUNTO : "." >
+|   < COMILLA : "\"" >
 
 /* Comentarios */
 |   <INICIO_COMENTARIO : "/*" >
@@ -99,4 +145,59 @@ void Multiplicacion(): {}
 void Division(): {}
 {
     <NUMERO><DIVISION><NUMERO><FIN_LINEA>
+}
+
+void ComparacionMayor(): {}
+{
+    <NUMERO><MAYOR><NUMERO><FIN_LINEA>
+}
+
+void ComparacionMenor(): {}
+{
+    <NUMERO><MENOR><NUMERO><FIN_LINEA>
+}
+
+void MayorIgual(): {}
+{
+    <NUMERO><MAYOR_IGUAL><NUMERO><FIN_LINEA>
+}
+
+void MenorIgual(): {}
+{
+    <NUMERO><MENOR_IGUAL><NUMERO><FIN_LINEA>
+}
+
+void Diferente(): {}
+{
+    <NUMERO><DIFERENTE><NUMERO><FIN_LINEA>
+}
+
+void IgualQue(): {}
+{
+    <NUMERO><IGUAL_QUE><NUMERO><FIN_LINEA>
+}
+
+void Escribir(): {}
+{
+    <COMILLA>ContenidoPalabra()<COMILLA><FIN_LINEA>
+}
+
+void ContenidoPalabra(): {}
+{
+    <LETRAS> (<SPACE><LETRAS>)*
+}
+
+void Leer(): {}
+{
+    <LEER> (<SPACE>)* <ABRE_PARENTESIS> (<SPACE>)* <LETRAS> (<SPACE>)* <CIERRA_PARENTESIS> (<SPACE>)* <FIN_LINEA>
+}
+
+void Imprimir(): {}
+{
+    <MOSTRAR> (<SPACE>)* <ABRE_PARENTESIS> (<SPACE>)* ContenidoParaMostrar() (<SPACE>)* <CIERRA_PARENTESIS> (<SPACE>)* <FIN_LINEA>
+}
+
+void ContenidoParaMostrar(): {}
+{
+    <COMILLA> ContenidoPalabra() <COMILLA>  |   <LETRAS>
 }
